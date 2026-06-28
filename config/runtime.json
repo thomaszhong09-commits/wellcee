@@ -1,0 +1,20 @@
+{
+  "adapter": "appium_android",
+  "timezone": "Asia/Shanghai",
+  "post_slots": {
+    "实用经验": "09:00",
+    "生活观察": "14:00",
+    "社区互动": "20:00"
+  },
+  "poll_interval_seconds": 300,
+  "auto_approve_posts": true,
+  "auto_publish_posts": true,
+  "auto_publish_replies": true,
+  "direct_messages_enabled": true,
+  "auto_publish_direct_messages": true,
+  "appium_server": "http://127.0.0.1:4723",
+  "android_device": "emulator-5554",
+  "android_package": "find.home",
+  "android_activity": "com.renting.activity.MainActivity",
+  "bot_author_id": "小栖"
+}

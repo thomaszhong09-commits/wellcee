@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wellcee-community-bot"
+version = "0.2.0"
+description = "Standalone, auditable Wellcee community bot workflow"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+automation = ["Appium-Python-Client>=3.1,<6", "selenium>=4.20,<5"]
+package = ["pyinstaller>=6,<7"]
+
+[project.scripts]
+wellcee-bot = "wellcee_bot.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["wellcee_bot*"]

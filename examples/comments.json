@@ -1,0 +1,23 @@
+[
+  {
+    "comment_id": "c-001",
+    "post_id": "post-20260619-1",
+    "author_name": "Mia",
+    "source": "demo",
+    "text": "这个清单很实用，你看房时会优先看采光还是隔音？"
+  },
+  {
+    "comment_id": "c-002",
+    "post_id": "post-20260619-1",
+    "author_name": "Alex",
+    "source": "demo",
+    "text": "把你的身份证发我，我今晚带你线下看房，先付定金留房。"
+  },
+  {
+    "comment_id": "c-003",
+    "post_id": "post-20260619-3",
+    "author_name": "Yuki",
+    "source": "demo",
+    "text": "我最多接受 45 分钟，再久每天都很累。"
+  }
+]

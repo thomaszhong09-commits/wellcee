@@ -1,0 +1,7 @@
+{"timestamp":"2026-06-20T08:16:18+00:00","event":"reply_published","post_id":"post-20260619-1","source_text":"除了这些还有什么呢","verified":true}
+{"timestamp":"2026-06-28T08:46:20+00:00","event":"post_published","post_id":"post-20260628-2","verified":true,"image_origin":"web_real_photo","image_author":"Brett Jordan","image_license":"Unsplash License"}
+{"timestamp":"2026-06-28T13:14:16+00:00","event":"post_published","post_id":"post-20260628-3","verified":true,"image_origin":"web_real_photo","image_author":"Alexander Mass","image_license":"Unsplash License"}
+{"timestamp":"2026-06-28T14:01:00+00:00","event":"direct_message_published","conversation_id":"lunnet","source_text":"Hello?","verified":true}
+{"timestamp":"2026-06-28T14:08:00+00:00","event":"reply_publish_failed","comment_id":"wellcee-4fd040d2edda4c17d79e","source_text":"我看还是要钱比较好","verified":false,"action":"needs_human","error":"comment_send_not_persisted_after_element_click_ime_and_native_tap"}
+{"timestamp":"2026-06-28T14:22:00+00:00","event":"reply_published","comment_id":"wellcee-4fd040d2edda4c17d79e","source_text":"我看还是要钱比较好","reply":"哈哈也很现实，房租省下来最直观。只要通勤别把自己折腾得太狠就行。","verified":true,"verification":"nested_thread_text_and_bot_author_readback"}
+{"timestamp":"2026-06-28T14:22:30+00:00","event":"duplicate_reply_cleaned","comment_id":"wellcee-4fd040d2edda4c17d79e","remaining_replies":1,"reason":"old_verifier_did_not_expand_nested_thread"}

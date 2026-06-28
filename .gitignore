@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+data/
+__pycache__/
+*.py[cod]
+.env
+.venv/
+.build-venv/
+build/
+dist/
+*.spec
+data/inbox/
+data/outbox/
+assets/posts/web/2026-06-28-cluttered-kitchen-samuel-kwon.jpg

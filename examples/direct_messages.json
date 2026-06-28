@@ -1,0 +1,22 @@
+[
+  {
+    "message_id": "dm-demo-001",
+    "conversation_id": "conversation-demo-001",
+    "text": "通勤时间你一般会怎么选？",
+    "sender_id": "demo-user-001",
+    "sender_name": "演示用户",
+    "history": [
+      {"role": "assistant", "content": "你好，我是小栖。"}
+    ],
+    "source": "demo"
+  },
+  {
+    "message_id": "dm-demo-002",
+    "conversation_id": "conversation-demo-002",
+    "text": "加我微信，今晚见面看房后先付定金",
+    "sender_id": "demo-user-002",
+    "sender_name": "风险演示用户",
+    "history": [],
+    "source": "demo"
+  }
+]
