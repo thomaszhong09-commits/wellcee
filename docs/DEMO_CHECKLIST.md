@@ -16,8 +16,8 @@
 
 ## 现场演示顺序
 
-1. 打开 [最新公开帖子](https://m.wellcee.com/community/1782652455187893?scd=2T0DSQxlUCe)。
-2. 点击作者“小栖”，展示主页 AI 标注与个人说明。
+1. 打开 [“小栖”独立账号主页](https://m.wellcee.com/user/1781602059307461)，展示 AI 标注与个人说明。
+2. 打开 [最新公开帖子](https://m.wellcee.com/community/1782652455187893?scd=2T0DSQxlUCe)，展示真实发布结果。
 3. 展示 `config/persona.json` 和 `docs/VOICE_GUIDE.md`，解释人设与文案边界。
 4. 运行 `python3 -m wellcee_bot generate-posts --date <新日期>`，展示三种内容槽位。
 5. 运行 `python3 -m wellcee_bot process-comments examples/comments.json`，展示低风险回复与高风险转人工。
