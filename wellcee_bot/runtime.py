@@ -65,7 +65,31 @@ class StandaloneRuntime:
                         self._error(report, f"approve:{post['post_id']}", exc)
             posts = self.store.load_posts()
 
-        published = [post for post in posts if post.get("status") == "published"]
+        due_posts = self._due_posts(current, posts)
+        if due_posts:
+            if self.settings.auto_publish_posts:
+                self._publish_due_posts(current, report)
+
+            published = [
+                post for post in self.store.load_posts()
+                if post.get("status") == "published"
+            ]
+            self._process_engagement(published, report)
+
+            if self.settings.auto_publish_replies:
+                self._publish_replies(report)
+            if self.settings.auto_publish_direct_messages:
+                self._publish_direct_messages(report)
+
+        self.store.audit(
+            "runtime_cycle",
+            now=current.isoformat(),
+            post_batch=bool(due_posts),
+            report=report.to_dict(),
+        )
+        return report
+
+    def _process_engagement(self, published: list[dict[str, Any]], report: RunReport) -> None:
         try:
             comments = self.adapter.fetch_comments(published)
             decisions = self.workflow.process_comments(comments)
@@ -86,16 +110,6 @@ class StandaloneRuntime:
                 )
             except Exception as exc:
                 self._error(report, "fetch_or_process_direct_messages", exc)
-
-        if self.settings.auto_publish_replies:
-            self._publish_replies(report)
-        if self.settings.auto_publish_direct_messages:
-            self._publish_direct_messages(report)
-        if self.settings.auto_publish_posts:
-            self._publish_due_posts(current, report)
-
-        self.store.audit("runtime_cycle", now=current.isoformat(), report=report.to_dict())
-        return report
 
     def serve_forever(self) -> None:
         self.store.audit("runtime_started", adapter=self.settings.adapter)
@@ -127,6 +141,16 @@ class StandaloneRuntime:
             except ImportError:
                 result["appium_client_available"] = False
         return result
+
+    def _due_posts(self, now: datetime, posts: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        due: list[dict[str, Any]] = []
+        for post in posts:
+            if post.get("date") != now.date().isoformat() or post.get("status") != "approved":
+                continue
+            slot = self.settings.post_slots.get(post.get("category"))
+            if slot and now.strftime("%H:%M") >= slot:
+                due.append(post)
+        return sorted(due, key=lambda post: self.settings.post_slots.get(post.get("category"), ""))
 
     def _publish_due_posts(self, now: datetime, report: RunReport) -> None:
         posts = self.store.load_posts()

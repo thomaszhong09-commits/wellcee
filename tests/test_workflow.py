@@ -24,11 +24,15 @@ class FakeAdapter:
     def __init__(self):
         self.comments = []
         self.direct_messages = []
+        self.fetch_comment_calls = 0
+        self.fetch_direct_message_calls = 0
 
     def fetch_comments(self, posts):
+        self.fetch_comment_calls += 1
         return self.comments
 
     def fetch_direct_messages(self):
+        self.fetch_direct_message_calls += 1
         return self.direct_messages
 
     def publish_post(self, post):
@@ -288,23 +292,59 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(3, len(first.posts_published))
         published = runtime.store.load_posts()
         self.assertTrue(all(post["publish_verified"] for post in published))
+        self.assertEqual(1, adapter.fetch_comment_calls)
+        self.assertEqual(1, adapter.fetch_direct_message_calls)
 
         adapter.comments = [{
             "comment_id": "live-1", "post_id": published[0]["post_id"], "text": "隔音我也很在意",
             "author_id": "user-1", "source": "live",
         }]
-        second = runtime.run_once(now)
-        self.assertEqual(["live-1"], second.comments_processed)
-        self.assertEqual(["live-1"], second.replies_published)
-
         adapter.direct_messages = [{
             "message_id": "dm-live-1", "conversation_id": "thread-live-1",
             "text": "通勤这件事你怎么想", "sender_name": "用户甲",
             "history": [], "source": "live",
         }]
-        third = runtime.run_once(now)
-        self.assertEqual(["dm-live-1"], third.direct_messages_processed)
-        self.assertEqual(["dm-live-1"], third.direct_messages_published)
+
+        before_slot = datetime(2026, 6, 20, 8, 55, tzinfo=ZoneInfo("Asia/Shanghai"))
+        idle = runtime.run_once(before_slot)
+        self.assertEqual([], idle.comments_processed)
+        self.assertEqual([], idle.direct_messages_processed)
+        self.assertEqual(1, adapter.fetch_comment_calls)
+        self.assertEqual(1, adapter.fetch_direct_message_calls)
+
+        morning_slot = datetime(2026, 6, 20, 9, 0, tzinfo=ZoneInfo("Asia/Shanghai"))
+        morning = runtime.run_once(morning_slot)
+        self.assertEqual(1, len(morning.posts_published))
+        self.assertEqual(["live-1"], morning.comments_processed)
+        self.assertEqual(["live-1"], morning.replies_published)
+        self.assertEqual(["dm-live-1"], morning.direct_messages_processed)
+        self.assertEqual(["dm-live-1"], morning.direct_messages_published)
+        self.assertEqual(2, adapter.fetch_comment_calls)
+        self.assertEqual(2, adapter.fetch_direct_message_calls)
+
+        adapter.comments.append({
+            "comment_id": "live-2", "post_id": published[1]["post_id"], "text": "我更在意采光",
+            "author_id": "user-2", "source": "live",
+        })
+        adapter.direct_messages.append({
+            "message_id": "dm-live-2", "conversation_id": "thread-live-2",
+            "text": "合租作息怎么聊", "sender_name": "用户乙",
+            "history": [], "source": "live",
+        })
+        between_slots = runtime.run_once(
+            datetime(2026, 6, 20, 9, 5, tzinfo=ZoneInfo("Asia/Shanghai"))
+        )
+        self.assertEqual([], between_slots.comments_processed)
+        self.assertEqual([], between_slots.direct_messages_processed)
+        self.assertEqual(2, adapter.fetch_comment_calls)
+        self.assertEqual(2, adapter.fetch_direct_message_calls)
+
+        afternoon = runtime.run_once(
+            datetime(2026, 6, 20, 14, 0, tzinfo=ZoneInfo("Asia/Shanghai"))
+        )
+        self.assertEqual(1, len(afternoon.posts_published))
+        self.assertEqual(["live-2"], afternoon.comments_processed)
+        self.assertEqual(["dm-live-2"], afternoon.direct_messages_processed)
 
 
 if __name__ == "__main__":
